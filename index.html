@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tekoa — O organizador da sua família</title>
-<meta name="description" content="O Tekoa cuida de qualquer coisa da casa que tenha prazo e exija uma ação — direto na conversa do WhatsApp que você já usa todo dia, sem aplicativo novo pra instalar.">
+<meta property="og:title" content="Tekoa — O organizador da sua família">
+<meta property="og:description" content="O assistente da sua família no WhatsApp. O Tekoa lembra. Você só confere.">
+<meta property="og:image" content="https://tekoaapp.com.br/img/carol-hero.jpg">
+<meta property="og:type" content="website">
+<meta name="description" content="O Tekoa é o assistente da sua família no WhatsApp. Você encaminha o aviso da escola, a consulta, a vacina ou a conta; ele guarda a data e avisa antes do prazo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
 :root {
@@ -359,6 +363,101 @@ nav.links { gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: flex-e
 @media (prefers-reduced-motion: reduce) {
 * { transition: none !important; animation: none !important; }
 }
+
+/* ===== novidades v2: Carol, peças, saúde ===== */
+.hero { padding: 64px 0 72px; }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); }
+.hero h1 em { font-style: normal; color: var(--gold-strong); }
+.lead { font-size: clamp(1.1rem, 1.9vw, 1.3rem); line-height: 1.5; color: var(--ink); max-width: 46ch; }
+.tagline { font-family: "Bricolage Grotesque", "Work Sans", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--gold-strong); margin: -4px 0 0; }
+.photo {
+margin: 0;
+position: relative;
+border-radius: var(--radius-card);
+overflow: hidden;
+box-shadow: var(--shadow);
+background: var(--paper-dim);
+}
+.photo img { display: block; width: 100%; height: auto; }
+.photo-hero { transform: rotate(1.2deg); max-width: 460px; margin-inline: auto; }
+.float-note {
+position: absolute;
+left: 14px; right: 14px; bottom: 14px;
+background: color-mix(in srgb, var(--paper-card) 94%, transparent);
+backdrop-filter: blur(6px);
+border: 1px solid var(--line);
+border-radius: 16px;
+padding: 11px 14px;
+display: flex; gap: 11px; align-items: center;
+font-size: 14px; line-height: 1.35;
+box-shadow: var(--shadow);
+}
+.float-note .avatar, .mini-avatar {
+flex: none;
+width: 30px; height: 30px; border-radius: 50%;
+background: var(--ink); color: var(--gold);
+display: grid; place-items: center;
+font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 15px;
+}
+.float-note small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em; text-transform: uppercase; }
+.fine-print { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.02em; line-height: 1.5; }
+
+.carol-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+@media (min-width: 900px) { .carol-grid { grid-template-columns: 0.8fr 1.2fr; gap: 72px; } }
+.video-frame {
+margin: 0 auto;
+width: min(100%, 320px);
+border-radius: 30px;
+padding: 9px;
+background: var(--ink);
+box-shadow: var(--shadow);
+}
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; }
+.carol-copy { display: flex; flex-direction: column; gap: 20px; }
+.carol-copy .prose { color: var(--ink-soft); }
+.carol-quote {
+font-family: "Bricolage Grotesque", sans-serif;
+font-weight: 700;
+font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+line-height: 1.25;
+color: var(--ink);
+text-wrap: balance;
+border-left: 3px solid var(--gold);
+padding-left: 18px;
+}
+.carol-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+.carol-photos .photo { border-radius: 18px; }
+
+.problema-grid { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+@media (min-width: 900px) { .problema-grid { grid-template-columns: 0.85fr 1.15fr; } }
+.problema-visual { display: flex; flex-direction: column; gap: 22px; }
+.problema-visual .photo { max-width: 420px; margin-inline: auto; transform: rotate(-1.4deg); }
+
+.pecas-head { display: flex; flex-direction: column; gap: 18px; max-width: 640px; margin-bottom: 40px; }
+.pecas-head .prose { color: var(--ink-soft); }
+.pecas {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+@media (min-width: 900px) { .pecas { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+.peca { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.peca a { display: block; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transition: transform 0.18s ease; }
+.peca a:hover, .peca a:focus-visible { transform: translateY(-3px); }
+.peca a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.peca img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.peca figcaption { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.03em; color: var(--ink-soft); line-height: 1.4; }
+.peca figcaption b { color: var(--gold-strong); font-weight: 600; }
+
+.notice { padding: 30px 24px 18px; display: flex; flex-direction: column; gap: 10px; transform: rotate(-1deg); }
+.notice-head { display: flex; justify-content: space-between; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.sk { height: 8px; border-radius: 4px; background: var(--line); }
+.notice-line { font-size: 15.5px; line-height: 1.5; color: var(--ink); margin: 2px 0; }
+.notice-line mark { background: color-mix(in srgb, var(--gold) 38%, transparent); color: var(--ink); padding: 1px 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.notice-kids { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.cta-final { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-top: 8px; }
+@media (max-width: 640px) { nav.links .hide-sm { display: none; } }
+
 </style>
 </head>
 <body>
@@ -369,11 +468,11 @@ nav.links { gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: flex-e
 <div class="nav-row">
 <a class="wordmark" href="#topo">Tek<span>oa</span></a>
 <nav class="links">
-<a href="#pra-que-serve">Pra que serve</a>
+<a href="#carol">A Carol</a>
 <a href="#como-funciona">Como funciona</a>
 <a href="#seguranca">Seus dados</a>
 <a href="#precos">Preços</a>
-<a href="mailto:contato@tekoaapp.com.br">Contato</a>
+<a class="hide-sm" href="mailto:contato@tekoaapp.com.br">Contato</a>
 </nav>
 <a class="btn btn-primary nav-cta" href="https://wa.me/5511989359155?text=Oi%2C%20quero%20conhecer%20o%20Tekoa">Começar no WhatsApp</a>
 </div>
@@ -381,86 +480,126 @@ nav.links { gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: flex-e
 
 <main id="topo">
 
-<!-- ============ 1. PRA QUE SERVE ============ -->
-<section id="pra-que-serve">
+<!-- ============ HERO COM A CAROL ============ -->
+<section class="hero" id="inicio">
 <div class="container grid-2">
 <div class="headline-block">
-<p class="eyebrow">O que o Tekoa faz</p>
-<h1>Todo mundo foi de Batman. Só o seu filho não foi.</h1>
-<p class="prose">O comunicado da turma dizia "fantasia à escolha" — e, três parágrafos depois, escondido no meio do texto: "sugestão: seu super-herói favorito". Passou batido, como sempre passa. Entre o grupo da escola, o grupo da natação e o resto da vida, ninguém consegue guardar tudo na cabeça.</p>
-<p class="prose">O Tekoa lê o que você encaminha — bilhete, foto, print de grupo — e guarda só o que tem prazo e exige alguma ação: a fantasia de sexta, a vacina de terça, o boleto do condomínio, a visita do técnico, o passaporte vencendo. E avisa a tempo, não depois.</p>
+<p class="eyebrow">Tekoa · assistente de família</p>
+<h1>O Tekoa é o assistente da sua família <em>no WhatsApp.</em></h1>
+<p class="lead">Você encaminha o aviso da escola, a consulta, a vacina ou a conta. Ele guarda a data e avisa antes do prazo. Sem aplicativo novo pra instalar.</p>
+<p class="tagline">O Tekoa lembra. Você só confere.</p>
 <div class="trust-note">
 <div class="stamp">LGPD</div>
-<p><strong>Ele lembra que você precisa levar o CPF na secretaria.</strong> Mas nunca guarda o seu CPF — é assim com qualquer dado sensível: o prazo fica, o número não.</p>
+<p><strong>Ele lembra que você precisa levar o CPF na secretaria.</strong> Mas nunca guarda o seu CPF: é assim com qualquer dado sensível. O prazo fica, o número não.</p>
 </div>
 <div class="cta-row">
 <a class="btn btn-primary" href="https://wa.me/5511989359155?text=Oi%2C%20quero%20conhecer%20o%20Tekoa">Começar no WhatsApp</a>
 <span class="cta-note">30 dias por conta da casa</span>
 </div>
 </div>
-
 <div class="illustration-wrap">
-<div class="pinned-card">
-<span class="pin" aria-hidden="true"></span>
-<svg viewBox="0 0 420 200" width="100%" role="img" aria-label="Seis crianças em fila, cinco fantasiadas de super-herói com capa e orelhas, uma delas sem fantasia e destacada por uma seta.">
-<g font-family="IBM Plex Mono, monospace">
-<g transform="translate(30,60)">
-<path d="M -20 70 Q 0 20 20 70 Z" fill="var(--coral)" opacity="0.85"/>
-<rect x="-16" y="46" width="32" height="46" rx="14" fill="var(--ink)"/>
-<circle cx="0" cy="30" r="20" fill="var(--ink)"/>
-<path d="M -17 16 L -6 -2 L -2 16 Z" fill="var(--ink)"/>
-<path d="M 17 16 L 6 -2 L 2 16 Z" fill="var(--ink)"/>
-</g>
-<g transform="translate(100,58)">
-<path d="M -20 72 Q 0 22 20 72 Z" fill="var(--coral)" opacity="0.85"/>
-<rect x="-16" y="48" width="32" height="46" rx="14" fill="var(--ink)"/>
-<circle cx="0" cy="32" r="20" fill="var(--ink)"/>
-<path d="M -17 18 L -6 0 L -2 18 Z" fill="var(--ink)"/>
-<path d="M 17 18 L 6 0 L 2 18 Z" fill="var(--ink)"/>
-</g>
-<g transform="translate(170,62)">
-<path d="M -20 68 Q 0 18 20 68 Z" fill="var(--coral)" opacity="0.85"/>
-<rect x="-16" y="44" width="32" height="46" rx="14" fill="var(--ink)"/>
-<circle cx="0" cy="28" r="20" fill="var(--ink)"/>
-<path d="M -17 14 L -6 -4 L -2 14 Z" fill="var(--ink)"/>
-<path d="M 17 14 L 6 -4 L 2 14 Z" fill="var(--ink)"/>
-</g>
-
-<g transform="translate(245,64)">
-<circle cx="0" cy="45" r="46" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 6"/>
-<rect x="-15" y="42" width="30" height="44" rx="12" fill="var(--ink-soft)"/>
-<circle cx="0" cy="26" r="19" fill="var(--ink-soft)"/>
-</g>
-
-<g transform="translate(315,60)">
-<path d="M -20 70 Q 0 20 20 70 Z" fill="var(--coral)" opacity="0.85"/>
-<rect x="-16" y="46" width="32" height="46" rx="14" fill="var(--ink)"/>
-<circle cx="0" cy="30" r="20" fill="var(--ink)"/>
-<path d="M -17 16 L -6 -2 L -2 16 Z" fill="var(--ink)"/>
-<path d="M 17 16 L 6 -2 L 2 16 Z" fill="var(--ink)"/>
-</g>
-<g transform="translate(385,62)">
-<path d="M -18 66 Q 0 20 18 66 Z" fill="var(--coral)" opacity="0.85"/>
-<rect x="-15" y="44" width="30" height="44" rx="13" fill="var(--ink)"/>
-<circle cx="0" cy="28" r="19" fill="var(--ink)"/>
-<path d="M -16 14 L -6 -3 L -2 14 Z" fill="var(--ink)"/>
-<path d="M 16 14 L 6 -3 L 2 14 Z" fill="var(--ink)"/>
-</g>
-
-<path d="M 245 4 Q 246 -18 246 -26" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)"/>
-<defs>
-<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-<path d="M0,0 L8,4 L0,8 Z" fill="var(--coral)"/>
-</marker>
-</defs>
-<text x="245" y="-32" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)" letter-spacing="0.5">SEU FILHO</text>
-</g>
-</svg>
+<figure class="photo photo-hero">
+<img src="img/carol-hero.jpg" alt="Carol sorrindo com o celular na mão, ao lado de uma amiga, na porta da escola." width="900" height="1125" fetchpriority="high">
+<div class="float-note">
+<span class="avatar" aria-hidden="true">T</span>
+<span><small>Tekoa · anotado</small>Reunião de pais, quinta, 18h. Eu te lembro antes.</span>
 </div>
-<p class="illustration-caption">50 alunos na turma. <b>1 fantasia errada.</b></p>
+</figure>
+<p class="fine-print">Carol é uma personagem do Tekoa. Imagem ilustrativa.</p>
 </div>
 </div>
 </section>
+
+<!-- ============ A CAROL ============ -->
+<section id="carol">
+<div class="container carol-grid">
+<figure class="video-frame" style="margin:0 auto;">
+<video controls playsinline preload="none" poster="video/carol-poster.jpg" aria-label="Vídeo de 24 segundos: a Carol recebe um aviso da escola e o Tekoa transforma em lembrete no WhatsApp.">
+<source src="video/carol-24s.mp4" type="video/mp4">
+Seu navegador não toca vídeo. O Tekoa transforma o aviso da escola em lembrete no WhatsApp.
+</video>
+</figure>
+<div class="carol-copy">
+<p class="eyebrow">Conheça a Carol</p>
+<h2>A Carol é a mãe que todo grupo de escola conhece.</h2>
+<p class="prose">Ela trabalha, cuida da casa e recebe aviso de tudo quanto é lado: o grupo da turma, o bilhete na mochila, o PDF do colégio. Antes, guardava tudo na cabeça. Agora manda pro Tekoa e segue o dia.</p>
+<p class="carol-quote">Ela não precisa lembrar de tudo. Só conferir.</p>
+<p class="prose">A Carol é o jeito que a gente encontrou de mostrar o que o Tekoa faz: tirar da sua cabeça o que tem prazo, sem tirar você da conversa.</p>
+<p class="fine-print">Carol é uma personagem criada para o Tekoa. Fotos e vídeo feitos com inteligência artificial; as telas de conversa são exemplos.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 1. PRA QUE SERVE ============ -->
+<section id="pra-que-serve">
+<div class="container grid-2">
+<div class="headline-block">
+<p class="eyebrow">O problema</p>
+<h2>Todo mundo foi de Batman. Só o seu filho não foi.</h2>
+<p class="prose">O comunicado da turma dizia "fantasia à escolha" — e, três parágrafos depois, escondido no meio do texto: "sugestão: seu super-herói favorito". Passou batido, como sempre passa. Entre o grupo da escola, o grupo da natação e o resto da vida, ninguém consegue guardar tudo na cabeça.</p>
+<p class="prose">O Tekoa lê o que você encaminha — bilhete, foto, print de grupo — e guarda só o que tem prazo e exige alguma ação: a fantasia de sexta, a vacina de terça, o boleto do condomínio, a visita do técnico, o passaporte vencendo. E avisa a tempo, não depois.</p>
+</div>
+
+<div class="illustration-wrap">
+<div class="pinned-card notice">
+<span class="pin" aria-hidden="true"></span>
+<div class="notice-head"><span>Comunicado · 3º Período</span><span>Dia do Herói</span></div>
+<div class="sk" style="width:92%"></div>
+<div class="sk" style="width:100%"></div>
+<div class="sk" style="width:78%"></div>
+<p class="notice-line">Fantasia à escolha da criança, <mark>sugestão: seu super-herói favorito.</mark></p>
+<div class="sk" style="width:96%"></div>
+<div class="sk" style="width:64%"></div>
+<div class="notice-kids">
+<svg viewBox="0 0 360 128" width="100%" role="img" aria-label="Seis crianças em fila. Cinco estão fantasiadas de super-herói, com máscara e capa. Uma está sem fantasia, destacada por uma linha tracejada.">
+<text x="208" y="12" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="var(--coral)" letter-spacing="0.6">SEU FILHO</text>
+<g transform="translate(34,26)">
+<path d="M-13 30 L13 30 L20 78 L-20 78 Z" fill="var(--coral)" opacity="0.9"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink)"/>
+<rect x="-11" y="13" width="22" height="6" rx="3" fill="var(--gold)"/>
+<circle cx="0" cy="48" r="4" fill="var(--coral)"/>
+</g>
+<g transform="translate(92,26)">
+<path d="M-13 30 L13 30 L20 78 L-20 78 Z" fill="var(--gold)" opacity="0.9"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink)"/>
+<rect x="-11" y="13" width="22" height="6" rx="3" fill="var(--gold)"/>
+<circle cx="0" cy="48" r="4" fill="var(--gold)"/>
+</g>
+<g transform="translate(150,26)">
+<path d="M-13 30 L13 30 L20 78 L-20 78 Z" fill="var(--coral)" opacity="0.9"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink)"/>
+<rect x="-11" y="13" width="22" height="6" rx="3" fill="var(--gold)"/>
+<circle cx="0" cy="48" r="4" fill="var(--coral)"/>
+</g>
+<g transform="translate(208,26)">
+<circle cx="0" cy="46" r="42" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 5"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink-faint)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink-faint)"/>
+</g>
+<g transform="translate(266,26)">
+<path d="M-13 30 L13 30 L20 78 L-20 78 Z" fill="var(--gold)" opacity="0.9"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink)"/>
+<rect x="-11" y="13" width="22" height="6" rx="3" fill="var(--gold)"/>
+<circle cx="0" cy="48" r="4" fill="var(--gold)"/>
+</g>
+<g transform="translate(324,26)">
+<path d="M-13 30 L13 30 L20 78 L-20 78 Z" fill="var(--coral)" opacity="0.9"/>
+<rect x="-11" y="28" width="22" height="48" rx="10" fill="var(--ink)"/>
+<circle cx="0" cy="17" r="11" fill="var(--ink)"/>
+<rect x="-11" y="13" width="22" height="6" rx="3" fill="var(--gold)"/>
+<circle cx="0" cy="48" r="4" fill="var(--coral)"/>
+</g>
+</svg>
+</div>
+</div>
+<p class="illustration-caption">Estava no comunicado. <b>Ninguém viu.</b></p>
+</div>
+</section>
+
 
 <!-- ============ 2. COMO FUNCIONA ============ -->
 <section id="como-funciona">
@@ -502,6 +641,39 @@ Fantasia à escolha da criança (sugestão: super-herói).
 </div>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+
+<!-- ============ PEÇAS ============ -->
+<section id="pecas">
+<div class="container">
+<div class="pecas-head">
+<p class="eyebrow">Você já passou por isso</p>
+<h2>Situações que todo pai e toda mãe conhece.</h2>
+<p class="prose">Algumas das nossas peças. Se você se reconheceu em alguma, o Tekoa foi feito pra você.</p>
+</div>
+<div class="pecas">
+<figure class="peca">
+<a href="pecas/superheroi.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: Crianças fantasiadas de super-herói; uma de capa sem fantasia no meio. Texto: Todo mundo foi de super-herói, só o seu filho não foi."><img src="pecas/superheroi.jpg" alt="Crianças fantasiadas de super-herói; uma de capa sem fantasia no meio. Texto: Todo mundo foi de super-herói, só o seu filho não foi." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Escola</b> · o aviso que passa batido</figcaption>
+</figure><figure class="peca">
+<a href="pecas/lembra-confere.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: Pai olhando o celular na cozinha com o filho. Texto: O Tekoa lembra. Você só confere."><img src="pecas/lembra-confere.jpg" alt="Pai olhando o celular na cozinha com o filho. Texto: O Tekoa lembra. Você só confere." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Manhã corrida</b> · o Tekoa lembra, você confere</figcaption>
+</figure><figure class="peca">
+<a href="pecas/sem-aula.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: Duas cenas: mãe diante do portão da escola fechado, sem aviso, e a mesma mãe tranquila no parque com o Tekoa. Texto: Sem aula? Você já sabia."><img src="pecas/sem-aula.jpg" alt="Duas cenas: mãe diante do portão da escola fechado, sem aviso, e a mesma mãe tranquila no parque com o Tekoa. Texto: Sem aula? Você já sabia." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Sem aula</b> · você já sabia</figcaption>
+</figure><figure class="peca">
+<a href="pecas/tudo-no-mesmo-lugar.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: PDF da escola, convite de aniversário e aviso do aplicativo viram um único aviso no Tekoa. Texto: Tudo pro mesmo lugar."><img src="pecas/tudo-no-mesmo-lugar.jpg" alt="PDF da escola, convite de aniversário e aviso do aplicativo viram um único aviso no Tekoa. Texto: Tudo pro mesmo lugar." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Tudo junto</b> · PDF, convite e aviso num lugar só</figcaption>
+</figure><figure class="peca">
+<a href="pecas/aviso-sumiu.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: Conversa de grupo com 86 mensagens onde o aviso da reunião de pais se perdeu. Texto: O aviso sumiu no meio do grupo? Manda pro Tekoa."><img src="pecas/aviso-sumiu.jpg" alt="Conversa de grupo com 86 mensagens onde o aviso da reunião de pais se perdeu. Texto: O aviso sumiu no meio do grupo? Manda pro Tekoa." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Grupo da turma</b> · 86 mensagens, 1 aviso</figcaption>
+</figure><figure class="peca">
+<a href="pecas/tekoa-lembrou.jpg" target="_blank" rel="noopener" aria-label="Abrir peça: Mão segurando o celular com a mensagem do Tekoa: Amanhã, 18h, reunião de pais. Texto: O Tekoa lembrou."><img src="pecas/tekoa-lembrou.jpg" alt="Mão segurando o celular com a mensagem do Tekoa: Amanhã, 18h, reunião de pais. Texto: O Tekoa lembrou." width="720" height="900" loading="lazy"></a>
+<figcaption><b>Na véspera</b> · o lembrete chega a tempo</figcaption>
+</figure>
 </div>
 </div>
 </section>
